@@ -15,3 +15,11 @@ add_executable(stats_app src/main.cpp)
 target_compile_options(stats_app PRIVATE -Wall -Wextra -Wpedantic)
 
 target_link_libraries(stats_app PRIVATE stats_lib)
+
+enable_testing()
+
+add_executable(stats_tests tests/test_stats.cpp)
+target_link_libraries(stats_tests PRIVATE stats_lib)
+target_compile_options(stats_tests PRIVATE -Wall -Wextra -Wpedantic)
+
+add_test(NAME stats_unit_tests COMMAND stats_tests)
