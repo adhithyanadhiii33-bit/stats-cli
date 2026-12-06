@@ -23,3 +23,10 @@ target_link_libraries(stats_tests PRIVATE stats_lib)
 target_compile_options(stats_tests PRIVATE -Wall -Wextra -Wpedantic)
 
 add_test(NAME stats_unit_tests COMMAND stats_tests)
+
+option(ENABLE_SANITIZERS "Enable ASan and UBSan" OFF)
+
+if(ENABLE_SANITIZERS)
+    target_compile_options(stats_lib PUBLIC -fsanitize=address,undefined -fno-omit-frame-pointer)
+    target_link_options(stats_lib PUBLIC -fsanitize=address,undefined)
+endif()
